@@ -1,5 +1,12 @@
 # Important Dates – Flutter Changelog
 
+## 3.0.77FL
+- App Store preparation: privacy manifests (`PrivacyInfo.xcprivacy`) for the app and the widget.
+- The in-app Privacy Policy and About page now describe the optional Cloud Sync of each edition (before, they said
+  nothing leaves the device). The note about publishing the policy is gone.
+- On Apple devices the app no longer mentions Android (App Review Guideline 2.3.10).
+- Draft store listing and privacy policy in `store/`.
+
 ## 3.0.76FL
 Public edition only; the personal edition is unchanged.
 - Opening the app with no names saved opens Manage Names with the message "Enter app user name(s) here."

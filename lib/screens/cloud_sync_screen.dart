@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../config/flavor.dart';
 import '../services/attachment_sync.dart';
 import '../services/cloud_sync.dart';
 import '../theme/app_theme.dart';
@@ -185,9 +186,9 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
         final user = sync.user;
         Widget note(String text) => Text(text, style: t.bodySmall);
         final children = <Widget>[
-          const AppPageHeader(
+          AppPageHeader(
             title: 'Cloud Sync',
-            subtitle: 'Keep Important Dates the same on your iPhone, iPad, Mac and Android devices.',
+            subtitle: 'Keep Important Dates the same on your ${Flavor.deviceNames} devices.',
             icon: Icons.cloud_sync_rounded,
           ),
         ];

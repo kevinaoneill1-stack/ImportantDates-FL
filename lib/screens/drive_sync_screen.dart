@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../config/flavor.dart';
 import '../services/drive_sync.dart';
 import '../theme/app_theme.dart';
 import '../utils/date_utils.dart';
@@ -56,10 +57,9 @@ class _DriveSyncScreenState extends State<DriveSyncScreen> {
         final t = Theme.of(context).textTheme;
         Widget note(String text) => Text(text, style: t.bodySmall);
         final children = <Widget>[
-          const AppPageHeader(
+          AppPageHeader(
             title: 'Cloud Sync',
-            subtitle: 'Keep Important Dates the same on your iPhone, iPad, Mac and Android devices, through your own '
-                'Google Drive.',
+            subtitle: 'Keep Important Dates the same on your ${Flavor.deviceNames} devices, through your own Google Drive.',
             icon: Icons.cloud_sync_rounded,
           ),
         ];

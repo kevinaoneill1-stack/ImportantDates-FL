@@ -1,3 +1,5 @@
+import 'dart:io';
+
 /// Which edition of Important Dates this build is.
 ///
 /// One code base, two build flavors:
@@ -19,6 +21,11 @@ enum AppFlavor { personal, public }
 
 class Flavor {
   Flavor._();
+
+  /// The devices to name in on-screen text. Apple does not allow apps to
+  /// mention other mobile platforms (App Review Guideline 2.3.10), so Android
+  /// is only named on Android.
+  static String get deviceNames => Platform.isAndroid ? 'iPhone, iPad, Mac and Android' : 'iPhone, iPad and Mac';
 
   /// Set once at start-up by main_personal.dart / main_public.dart.
   static AppFlavor current = AppFlavor.personal;

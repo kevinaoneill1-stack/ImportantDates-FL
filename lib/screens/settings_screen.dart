@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
 import '../app_info.dart';
+import '../config/flavor.dart';
 import '../data/app_settings.dart';
 import '../data/app_store.dart';
 import '../data/developer_access.dart';
@@ -433,8 +434,8 @@ class _StorageCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               on
-                  ? 'Your dates, item types, names, Home settings and attachment files stay the same on every iPhone, '
-                      'iPad, Mac and Android device signed in to this account. Tap to manage Cloud Sync.'
+                  ? 'Your dates, item types, names, Home settings and attachment files stay the same on all your '
+                      '${Flavor.deviceNames} devices signed in to this account. Tap to manage Cloud Sync.'
                   : 'Important Dates stores your records on this device. Tap to sign in to Cloud Sync and keep them the '
                       'same on all your devices, or use Manage → Backup & Restore to move data by hand.',
               style: Theme.of(context).textTheme.bodySmall,

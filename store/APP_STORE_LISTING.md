@@ -1,0 +1,78 @@
+# App Store listing: Important Dates (public edition)
+
+Draft text for App Store Connect. Bundle id `com.kevinaoneill.ImportantDates`.
+
+## Listing
+
+**Name** (30 max): Important Dates
+
+**Subtitle** (30 max): Renewals, expiries & reminders
+
+**Promotional text** (170 max):
+Keep passports, insurance, car tax and every other renewal in one place, with reminders before each one is due.
+
+**Keywords** (100 max):
+passport,insurance,renew,expiry,licence,car tax,nct,document,travel,deadline,organiser,warranty,bill
+
+**Category**: Productivity (secondary: Utilities)
+
+**Description**:
+
+Important Dates keeps the dates you can't afford to miss in one place: passports, driving licences, insurance, car tax, services and anything else that expires or needs renewing.
+
+REMINDERS BEFORE IT'S DUE
+Choose reminders 90, 60, 30 or 7 days ahead for each date.
+
+SEE WHAT'S COMING
+• Home shows your next dates and how many are due in 30, 60 and 90 days
+• Calendar and timeline views
+• Search and filters by item, person or date
+• Home Screen and Lock Screen widgets
+
+KEEP THE PAPERWORK WITH THE DATE
+Attach photos and PDFs to any record. Mark passports, licences and travel insurance as travel documents to find them together.
+
+REPORTS
+Create PDF reports, preview them, then share or save.
+
+PRIVATE BY DESIGN
+• Your records are stored on your device
+• Lock the app with a passcode, Face ID or Touch ID
+• No advertising and no tracking
+• Sync is optional and uses a hidden app folder in your own Google Drive
+• Back up and restore everything in one file
+
+Important Dates is an organisational aid. Always check dates against the original document or issuing authority.
+
+**What's New**:
+A rebuilt Important Dates, with Home Screen and Lock Screen widgets, photo attachments, PDF preview, Face ID and Touch ID unlock, and optional sync through your own Google Drive.
+
+**Support URL**: to be added. Apple requires a page with real contact details.
+**Privacy Policy URL**: to be added. Text is in `PRIVACY_POLICY.md`.
+
+## App Review notes
+
+> No account is needed. Every feature except Cloud Sync works without signing in.
+>
+> Cloud Sync (Manage › Cloud Sync) is optional. Google sign-in is used only to reach the user's own Google Drive, where the app keeps its data in the hidden app data folder (scope drive.appdata). It does not create an account with us, and we run no server. Users can remove the synced data and disconnect their Google account with Manage › Cloud Sync › Delete My Google Drive Data.
+>
+> The Firebase libraries are in the binary because the same code base builds a separate private edition. This edition never starts them.
+
+The notes explain why Sign in with Apple is not offered (guideline 4.8). Apple may still ask for it.
+
+## App Privacy answers
+
+Do not choose "Data Not Collected". The developer receives nothing, but Apple also counts what third-party SDKs in the app collect, and the Google Sign-In library's own privacy manifest declares collection when someone signs in.
+
+What the libraries in the build 76 IPA declare:
+
+| Library | Declared data | Linked to the user | Runs in this edition? |
+|---|---|---|---|
+| Google Sign-In | Name, Email Address, Phone Number, Coarse Location, User ID, Device ID, Other Usage Data, Other Data Types | Yes | Only if the user turns on Cloud Sync |
+| Firebase (Auth, Firestore, Installations) | User ID (Auth only), Other Diagnostic Data | User ID only | No, never started |
+
+Suggested: declare the Google Sign-In row, linked to the user, not used for tracking, purpose App Functionality. The answers are yours to give, and Xcode's Organizer › archive › Generate Privacy Report shows the same list.
+
+## Screenshots
+
+Apple asks for one iPhone set and one 13-inch iPad set. Use sample records, not real ones.
