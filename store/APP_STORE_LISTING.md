@@ -93,8 +93,8 @@ Use build 77 or later. Build 76 has an in-app privacy policy that leaves out Goo
 
 ## Status in App Store Connect
 
-31 December 2026: everything above is saved in the draft of version 3.0.0 (app 6793989509) with build 77, the iPad and `iphone-medium` screenshots, Content Rights "No" and a 4+ age rating. The App Privacy answers are saved but not published.
+31 December 2026: everything above is saved in the draft of version 3.0.0 (app 6793989509) with build 77, the iPad and `iphone-medium` screenshots, Content Rights "No" and a 4+ age rating. The App Privacy answers are published.
 
-Price €5.99 (base country Ireland, Apple's matching prices elsewhere), available in 174 countries and regions: all except mainland China.
+Price: free at launch (Kevin first chose €5.99, then a free launch). Available in 174 countries and regions: all except mainland China. Release: manual, after Apple approves it.
 
-Still to do: Paid Apps Agreement with bank and tax details, EU trader status, App Review contact details, publish App Privacy, then submit for review.
+Still to do: App Review contact details, then submit for review. Charging later needs the Paid Apps Agreement with bank and tax details, and a decision on EU trader status.
