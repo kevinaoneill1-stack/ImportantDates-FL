@@ -79,6 +79,7 @@ Ready to upload, taken from build 77 with made-up records:
 
 - `screenshots/iphone`: four at 1320 x 2868 (6.9-inch iPhone)
 - `screenshots/ipad`: four at 2064 x 2752 (13-inch iPad)
+- `screenshots/iphone-medium`: the iPhone four scaled to 1206 x 2622, the size App Store Connect requires; it reuses them for every iPhone
 
 ## Which build
 
@@ -89,3 +90,9 @@ Use build 77 or later. Build 76 has an in-app privacy policy that leaves out Goo
 - **Copyright**: 2026 Kevin O'Neill
 - **Marketing URL**: leave empty
 - **Age rating**: answer the questionnaire in App Store Connect; Mal-Sandbar came out at 4+
+
+## Status in App Store Connect
+
+31 December 2026: everything above is saved in the draft of version 3.0.0 (app 6793989509) with build 77, the iPad and `iphone-medium` screenshots, Content Rights "No" and a 4+ age rating. The App Privacy answers are saved but not published.
+
+Still to do: price, countries, App Review contact details, publish App Privacy, then submit for review.
