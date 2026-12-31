@@ -64,7 +64,7 @@ The notes explain why Sign in with Apple is not offered (guideline 4.8). Apple m
 
 Do not choose "Data Not Collected". The developer receives nothing, but Apple also counts what third-party SDKs in the app collect, and the Google Sign-In library's own privacy manifest declares collection when someone signs in.
 
-What the libraries in the build 76 IPA declare:
+What the libraries in the app declare:
 
 | Library | Declared data | Linked to the user | Runs in this edition? |
 |---|---|---|---|
@@ -75,4 +75,11 @@ Suggested: declare the Google Sign-In row, linked to the user, not used for trac
 
 ## Screenshots
 
-Apple asks for one iPhone set and one 13-inch iPad set. Use sample records, not real ones.
+Ready to upload, taken from build 77 with made-up records:
+
+- `screenshots/iphone`: four at 1320 x 2868 (6.9-inch iPhone)
+- `screenshots/ipad`: four at 2064 x 2752 (13-inch iPad)
+
+## Which build
+
+Use build 77 or later. Build 76 has an in-app privacy policy that leaves out Google Drive sync, an About page that says nothing is uploaded, and text that mentions Android.
