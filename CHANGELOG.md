@@ -1,6 +1,7 @@
 # Important Dates – Flutter Changelog
 
 ## Unreleased
+Public edition only; the personal edition is unchanged.
 - Opening the app with no names saved opens Manage Names with the message "Enter app user name(s) here."
 - The first time the app opens, Manage Items follows with a message about the preloaded items, then Help.
 - Preloaded Items are now Car Insurance, Car Service, Car Tax, Driving Licence, Health Insurance, House Insurance,

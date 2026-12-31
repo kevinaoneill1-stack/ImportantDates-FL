@@ -1,3 +1,5 @@
+import '../config/flavor.dart';
+
 /// Items added to the Items list (Manage › Items) on each device, so users
 /// can pick them instead of typing. Users can delete any of them, and deleted
 /// ones are not added again on that device.
@@ -6,7 +8,34 @@
 /// later, add a new group at the end (never add to an earlier one), so devices
 /// that already have the earlier groups get only the new items. Taking an item
 /// out of a group only affects new installs: devices that have it keep it.
-const defaultItemGroups = <List<String>>[
+///
+/// The two editions have their own lists.
+List<List<String>> get defaultItemGroups => Flavor.usesFirebase ? _personalItemGroups : _publicItemGroups;
+
+const _personalItemGroups = <List<String>>[
+  // 3.0.70FL
+  [
+    'Boiler Service',
+    'Car Insurance',
+    'Car NCT',
+    'Car Service',
+    'Car Tax',
+    'Driving Licence',
+    'Drugs Payment Scheme Card',
+    'House Insurance',
+    'LPT',
+    'Passport',
+    'Passport Card',
+    'Public Service Card',
+    'Travel Insurance',
+    'TV Licence',
+    'VHI',
+  ],
+  // 3.0.71FL
+  ['Health Insurance'],
+];
+
+const _publicItemGroups = <List<String>>[
   // 3.0.70FL
   [
     'Car Insurance',
@@ -24,7 +53,7 @@ const defaultItemGroups = <List<String>>[
 ];
 
 /// Every default item.
-final defaultItems = [for (final g in defaultItemGroups) ...g];
+List<String> get defaultItems => [for (final g in defaultItemGroups) ...g];
 
 /// Items that switch on Travel Document when picked on the Add / Edit screen
 /// (ignoring case). The user can still switch it off.

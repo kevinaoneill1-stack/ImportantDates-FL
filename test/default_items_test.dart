@@ -1,7 +1,18 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:important_dates/config/flavor.dart';
 import 'package:important_dates/data/default_items.dart';
 
 void main() {
+  setUp(() => Flavor.current = AppFlavor.public);
+
+  test('the personal edition keeps its own 16 items', () {
+    Flavor.current = AppFlavor.personal;
+    expect(defaultItems, hasLength(16));
+    expect(defaultItems, containsAll(['Boiler Service', 'VHI', 'Health Insurance']));
+    expect(defaultItems, isNot(contains('TV Package')));
+    expect(missingDefaultItems(const [], groupsDone: 2), isEmpty);
+  });
+
   test('the preloaded items', () {
     expect(defaultItems, unorderedEquals([
       'Car Insurance',

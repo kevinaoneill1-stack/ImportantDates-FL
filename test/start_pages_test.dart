@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:important_dates/config/flavor.dart';
 import 'package:important_dates/data/app_settings.dart';
 import 'package:important_dates/data/app_store.dart';
 import 'package:important_dates/screens/info_screens.dart';
@@ -35,10 +36,12 @@ void main() {
   /// Starts the app shell as if the app was just opened.
   Future<void> open(
     WidgetTester tester, {
+    AppFlavor flavor = AppFlavor.public,
     Map<String, Object> prefs = const {},
     List<String> names = const [],
     List<Map<String, Object>> dates = const [],
   }) async {
+    Flavor.current = flavor;
     tester.view.physicalSize = const Size(800, 3000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -80,6 +83,23 @@ void main() {
     await tap(tester, 'Next');
     expect(find.byType(HelpScreen), findsOneWidget);
     expect(AppSettings.instance.firstLaunchHelpShown, isTrue);
+  });
+
+  testStart('personal edition: first opening shows only Help', (tester) async {
+    await open(tester, flavor: AppFlavor.personal);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byType(HelpScreen), findsOneWidget);
+    expect(AppStore.instance.items, hasLength(16));
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Add Name'), findsNothing);
+    expect(find.text('Add Item'), findsNothing);
+  });
+
+  testStart('personal edition: later openings without names show nothing', (tester) async {
+    await open(tester, flavor: AppFlavor.personal, prefs: {'firstLaunchHelpShown': true});
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.text('Add Name'), findsNothing);
   });
 
   testStart('later openings without names: only the Manage Names message', (tester) async {

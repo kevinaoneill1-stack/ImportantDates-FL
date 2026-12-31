@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../config/flavor.dart';
 import '../data/app_settings.dart';
 import '../data/app_store.dart';
 import 'all_items_screen.dart';
@@ -29,7 +30,7 @@ class _MainTabsState extends State<MainTabs> {
   }
 
   /// Pages opened on top of Home when the app starts (Back goes on to the
-  /// next one, then Home):
+  /// next one, then Home). The two Manage pages are in the public edition only:
   /// - Manage Names with its message, on every start while there are no names.
   /// - First opening only: Manage Items with its message, then Help &
   ///   Instructions. Existing installs that already hold dates are not new
@@ -37,12 +38,13 @@ class _MainTabsState extends State<MainTabs> {
   Future<void> _showStartPages() async {
     final s = AppSettings.instance;
     final store = AppStore.instance;
+    final guided = !Flavor.usesFirebase;
     // The lists are empty only because the data file could not be read.
-    if (store.loadFailed) return;
+    if (guided && store.loadFailed) return;
     if (store.dates.isNotEmpty) s.firstLaunchHelpShown = true;
     final firstOpening = !s.firstLaunchHelpShown;
 
-    if (store.people.isEmpty) {
+    if (guided && store.people.isEmpty) {
       await _openOnHome(ManageListScreen(
         kind: ManageListKind.names,
         introMessage: 'Enter app user name(s) here.',
@@ -50,7 +52,7 @@ class _MainTabsState extends State<MainTabs> {
       ));
     }
     if (!firstOpening) return;
-    if (!s.manageItemsIntroShown && mounted) {
+    if (guided && !s.manageItemsIntroShown && mounted) {
       s.manageItemsIntroShown = true;
       await _openOnHome(const ManageListScreen(
         kind: ManageListKind.items,
