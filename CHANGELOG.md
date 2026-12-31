@@ -1,5 +1,11 @@
 # Important Dates – Flutter Changelog
 
+## Unreleased
+- Opening the app with no names saved opens Manage Names with the message "Enter app user name(s) here."
+- The first time the app opens, Manage Items follows with a message about the preloaded items, then Help.
+- Preloaded Items are now Car Insurance, Car Service, Car Tax, Driving Licence, Health Insurance, House Insurance,
+  Passport, Travel Insurance and TV Package. Existing devices get TV Package and keep the Items they have.
+
 ## 3.0.73FL
 - **Home screen widget "Upcoming Dates"** on iPhone/iPad and Android: the next items due, days left, and how many
   are due within 30 days or overdue. iOS: small, medium and large home screen sizes plus lock screen (inline,

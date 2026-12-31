@@ -9,8 +9,16 @@ enum ManageListKind { items, names }
 
 /// Manage Items / Manage Names (two near-identical Swift views combined).
 class ManageListScreen extends StatefulWidget {
-  const ManageListScreen({super.key, required this.kind});
+  const ManageListScreen({super.key, required this.kind, this.introMessage, this.nextLabel});
   final ManageListKind kind;
+
+  /// Shown in a message box over the page when it opens.
+  final String? introMessage;
+
+  /// First launch only: a button at the end of the page that closes it, to go
+  /// on to the next page.
+  final String? nextLabel;
+
   @override
   State<ManageListScreen> createState() => _ManageListScreenState();
 }
@@ -18,6 +26,16 @@ class ManageListScreen extends StatefulWidget {
 class _ManageListScreenState extends State<ManageListScreen> {
   final _controller = TextEditingController();
   bool get _isItems => widget.kind == ManageListKind.items;
+
+  @override
+  void initState() {
+    super.initState();
+    final message = widget.introMessage;
+    if (message == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) showMessage(context, _isItems ? 'Manage Items' : 'Manage Names', message);
+    });
+  }
 
   @override
   void dispose() {
@@ -172,6 +190,12 @@ class _ManageListScreenState extends State<ManageListScreen> {
                   label: const Text('Add Ready-Made Items'),
                 ),
               ]),
+            ),
+          if (widget.nextLabel case final label?)
+            FilledButton(
+              style: FilledButton.styleFrom(backgroundColor: accent, padding: const EdgeInsets.symmetric(vertical: 16)),
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(label),
             ),
         ],
       );

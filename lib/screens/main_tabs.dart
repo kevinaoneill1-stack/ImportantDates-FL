@@ -6,6 +6,7 @@ import 'all_items_screen.dart';
 import 'calendar_screen.dart';
 import 'home_screen.dart';
 import 'info_screens.dart';
+import 'manage_list_screen.dart';
 import 'management_screen.dart';
 import 'tools_screen.dart';
 
@@ -24,19 +25,48 @@ class _MainTabsState extends State<MainTabs> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _showHelpOnFirstLaunch());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _showStartPages());
   }
 
-  /// The first time the app opens, Help & Instructions is shown on top of
-  /// Home (Back returns to Home). Existing installs that already hold dates
-  /// are not new users, so they are only marked as done.
-  void _showHelpOnFirstLaunch() {
+  /// Pages opened on top of Home when the app starts (Back goes on to the
+  /// next one, then Home):
+  /// - Manage Names with its message, on every start while there are no names.
+  /// - First opening only: Manage Items with its message, then Help &
+  ///   Instructions. Existing installs that already hold dates are not new
+  ///   users, so they are only marked as done.
+  Future<void> _showStartPages() async {
     final s = AppSettings.instance;
-    if (s.firstLaunchHelpShown) return;
-    s.firstLaunchHelpShown = true;
-    if (AppStore.instance.dates.isNotEmpty) return;
+    final store = AppStore.instance;
+    // The lists are empty only because the data file could not be read.
+    if (store.loadFailed) return;
+    if (store.dates.isNotEmpty) s.firstLaunchHelpShown = true;
+    final firstOpening = !s.firstLaunchHelpShown;
+
+    if (store.people.isEmpty) {
+      await _openOnHome(ManageListScreen(
+        kind: ManageListKind.names,
+        introMessage: 'Enter app user name(s) here.',
+        nextLabel: firstOpening ? 'Next' : null,
+      ));
+    }
+    if (!firstOpening) return;
+    if (!s.manageItemsIntroShown && mounted) {
+      s.manageItemsIntroShown = true;
+      await _openOnHome(const ManageListScreen(
+        kind: ManageListKind.items,
+        introMessage: 'Enter the items being recorded here. Some items are preloaded. Add/delete items as required.',
+        nextLabel: 'Next',
+      ));
+    }
     if (!mounted) return;
-    _keys[0].currentState?.push(MaterialPageRoute(builder: (_) => const HelpScreen()));
+    s.firstLaunchHelpShown = true;
+    await _openOnHome(const HelpScreen());
+  }
+
+  /// Completes when the page is closed.
+  Future<void> _openOnHome(Widget page) async {
+    if (!mounted) return;
+    await _keys[0].currentState?.push<void>(MaterialPageRoute(builder: (_) => page));
   }
 
   static const _destinations = [

@@ -3,29 +3,24 @@
 /// ones are not added again on that device.
 ///
 /// Grouped by when they were added: a device gets each group once. To add more
-/// later, add a new group at the end (never change an earlier one), so devices
-/// that already have the earlier groups get only the new items.
+/// later, add a new group at the end (never add to an earlier one), so devices
+/// that already have the earlier groups get only the new items. Taking an item
+/// out of a group only affects new installs: devices that have it keep it.
 const defaultItemGroups = <List<String>>[
   // 3.0.70FL
   [
-    'Boiler Service',
     'Car Insurance',
-    'Car NCT',
     'Car Service',
     'Car Tax',
     'Driving Licence',
-    'Drugs Payment Scheme Card',
     'House Insurance',
-    'LPT',
     'Passport',
-    'Passport Card',
-    'Public Service Card',
     'Travel Insurance',
-    'TV Licence',
-    'VHI',
   ],
   // 3.0.71FL
   ['Health Insurance'],
+  // After 3.0.75FL
+  ['TV Package'],
 ];
 
 /// Every default item.

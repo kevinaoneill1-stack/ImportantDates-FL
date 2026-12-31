@@ -158,6 +158,10 @@ class AppSettings extends ChangeNotifier {
   int get defaultItemGroupsAdded => _i('defaultItemGroupsAdded', _b('defaultItemsAdded', false) ? 1 : 0);
   set defaultItemGroupsAdded(int v) => _set('defaultItemGroupsAdded', v);
 
+  /// First launch: Manage Items opens once with its message.
+  bool get manageItemsIntroShown => _b('manageItemsIntroShown', false);
+  set manageItemsIntroShown(bool v) => _set('manageItemsIntroShown', v);
+
   // First launch: Help & Instructions is shown once.
   bool get firstLaunchHelpShown => _b('firstLaunchHelpShown', false);
   set firstLaunchHelpShown(bool v) => _set('firstLaunchHelpShown', v);
