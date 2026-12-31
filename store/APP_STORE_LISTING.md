@@ -47,8 +47,8 @@ Important Dates is an organisational aid. Always check dates against the origina
 **What's New**:
 A rebuilt Important Dates, with Home Screen and Lock Screen widgets, photo attachments, PDF preview, Face ID and Touch ID unlock, and optional sync through your own Google Drive.
 
-**Support URL**: to be added. Apple requires a page with real contact details.
-**Privacy Policy URL**: to be added. Text is in `PRIVACY_POLICY.md`.
+**Support URL**: https://kevinaoneill1-stack.github.io/important-dates-support/support.html
+**Privacy Policy URL**: https://kevinaoneill1-stack.github.io/important-dates-support/privacy.html
 
 ## App Review notes
 
@@ -71,7 +71,7 @@ What the libraries in the app declare:
 | Google Sign-In | Name, Email Address, Phone Number, Coarse Location, User ID, Device ID, Other Usage Data, Other Data Types | Yes | Only if the user turns on Cloud Sync |
 | Firebase (Auth, Firestore, Installations) | User ID (Auth only), Other Diagnostic Data | User ID only | No, never started |
 
-Suggested: declare the Google Sign-In row, linked to the user, not used for tracking, purpose App Functionality. The answers are yours to give, and Xcode's Organizer › archive › Generate Privacy Report shows the same list.
+Agreed with Kevin on 31 December 2026: declare the Google Sign-In row, linked to the user, not used for tracking, purpose App Functionality. Xcode's Organizer › archive › Generate Privacy Report shows the same list.
 
 ## Screenshots
 
@@ -83,3 +83,9 @@ Ready to upload, taken from build 77 with made-up records:
 ## Which build
 
 Use build 77 or later. Build 76 has an in-app privacy policy that leaves out Google Drive sync, an About page that says nothing is uploaded, and text that mentions Android.
+
+## Other fields (as in Mal-Sandbar)
+
+- **Copyright**: 2026 Kevin O'Neill
+- **Marketing URL**: leave empty
+- **Age rating**: answer the questionnaire in App Store Connect; Mal-Sandbar came out at 4+
