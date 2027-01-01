@@ -1,7 +1,7 @@
 Important Dates 3.0.0 (build 77): information for App Review
 
 1. SCREEN RECORDING
-The attached recording was made on a physical iPhone running the latest iOS. It starts with launching the app and shows first-time set-up, adding a date with reminders, the main tabs, and the optional Cloud Sync, including deleting the synced data. All records shown are made up.
+The attached recording was made on a physical iPhone running the latest iOS. It starts with launching the app and shows first-time set-up, adding a date with reminders, the main tabs, and the optional Cloud Sync, including deleting the synced data. All records shown are made up. Pauses, the personal photo library and the typing of Google sign-in details have been cut out.
 The app has no account registration of its own, no content shared between users, and no paid content.
 
 2. PURPOSE AND AUDIENCE
