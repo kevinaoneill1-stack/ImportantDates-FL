@@ -1,0 +1,32 @@
+Important Dates 3.0.0 (build 77): information for App Review
+
+1. SCREEN RECORDING
+The attached recording was made on a physical iPhone running the latest iOS. It starts with launching the app and shows first-time set-up, adding a date with reminders, the main tabs, and the optional Cloud Sync, including deleting the synced data. All records shown are made up.
+The app has no account registration of its own, no content shared between users, and no paid content.
+
+2. PURPOSE AND AUDIENCE
+Important Dates keeps renewal and expiry dates in one place: passports, driving licences, insurance, car tax, services and similar. These dates are usually spread across paper documents, emails and calendars, so they are easy to miss, and missing one can mean a cancelled trip or lapsed cover. The app shows what is due next, sends reminders 90, 60, 30 or 7 days ahead, and keeps photos and PDFs of the paperwork with each date. It is for the general public: individuals and households managing their own and their family's renewals.
+
+3. SET-UP AND MAIN FEATURES
+No login, demo account or sample file is needed. Everything except the optional Cloud Sync works without signing in.
+- First launch: tick and accept the disclaimer, add a name in Manage Names, tap Next, review the ready-made items in Manage Items, tap Next, then go back from Help to reach Home.
+- Add a date: Home > Add New Item. Choose an item, a name and a due date, set reminders, then Save. Notification permission is requested when a reminder is first scheduled.
+- Attach a photo or PDF: open a saved record > Attachments > Add.
+- Items and Calendar tabs: browse, search and filter.
+- Tools tab: Timeline, PDF Reports, Statistics, Search.
+- Manage tab: Cloud Sync, Backup & Restore, App Settings (passcode, Face ID/Touch ID, Delete All Data).
+- Widgets: add "Important Dates" from the Home Screen or Lock Screen widget gallery.
+
+4. EXTERNAL SERVICES
+Only Google Sign-In and the Google Drive API, used only if the user turns on Cloud Sync (Manage > Cloud Sync). Data is kept in the hidden app data folder of the user's own Google Drive (scope drive.appdata). The app cannot see their other Drive files. Google sign-in is used only to reach that Drive. It does not create an account with us, and we run no server. Manage > Cloud Sync > Delete My Google Drive Data removes the synced data and disconnects the Google account. Any Google account can be used to test this.
+There are no payment processors, AI services, data providers, advertising or analytics services. Reminders are local notifications.
+Firebase libraries are in the binary because the same code base also builds a separate private edition. This edition never starts them.
+
+5. REGIONAL DIFFERENCES
+The app has the same features and content in every region where it is offered. It is in English only. The optional Cloud Sync needs access to Google services.
+
+6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not applicable. The app is a personal organiser. It does not provide insurance, travel, medical, legal or financial services, and it is not connected to any government or issuing authority. It includes no protected third-party material.
+
+7. IN-APP PURCHASE
+None. The app is free, with no In-App Purchases, subscriptions or paid features.
