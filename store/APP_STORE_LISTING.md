@@ -98,3 +98,5 @@ Use build 77 or later. Build 76 has an in-app privacy policy that leaves out Goo
 Price: free at launch (Kevin first chose €5.99, then a free launch). Available in 174 countries and regions: all except mainland China. Release: manual, after Apple approves it.
 
 Submitted to App Review on 31 December 2026 (3.0.0, build 77). After approval it must be released by hand in App Store Connect. Charging later needs the Paid Apps Agreement with bank and tax details, and a decision on EU trader status.
+
+1 January 2027: Apple rejected the submission under guideline 2.1 (Information Needed), asking for answers and a screen recording, with no bug reported. The answers in `APP_REVIEW_REPLY.txt` were sent as a reply with the recording, and saved with it in App Review Information. They replace the App Review notes above. Not yet resubmitted: the status is still Rejected, same build 77.
